@@ -1,0 +1,179 @@
+ :root {
+        --green: #1f3d2b;
+        --sage: #dde8d8;
+        --paper: #fafaf6;
+        --gold: #e8b923;
+        --ink: #1b241e;
+      }
+      body {
+        font-family: "Be Vietnam Pro", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .navbar {
+        background: var(--green);
+      }
+      .navbar-brand {
+        font-weight: 800;
+        color: #fff !important;
+        letter-spacing: 0.3px;
+      }
+      .nav-link {
+        color: #cfe0d2 !important;
+      }
+      .nav-link:hover {
+        color: #fff !important;
+      }
+      .btn-cart {
+        background: var(--gold);
+        color: var(--green);
+        font-weight: 700;
+        border: 0;
+      }
+      .btn-cart:hover {
+        background: #f3c93a;
+        color: var(--green);
+      }
+
+      /* Hero */
+      .hero {
+        background: var(--green);
+        color: #fff;
+        padding: 72px 0 84px;
+        overflow: hidden;
+      }
+      .hero h1 {
+        font-weight: 800;
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        line-height: 1.15;
+        max-width: 16ch;
+      }
+      .hero p {
+        color: #cfe0d2;
+        max-width: 44ch;
+      }
+      .hero-art {
+        font-size: clamp(7rem, 20vw, 13rem);
+        line-height: 1;
+        text-align: center;
+        filter: drop-shadow(0 12px 0 rgba(0, 0, 0, 0.15));
+      }
+
+      /* Bộ lọc */
+      .toolbar {
+        margin-top: -28px;
+      }
+      .toolbar .box {
+        background: #fff;
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: 0 6px 24px rgba(31, 61, 43, 0.12);
+      }
+      .chip {
+        border: 1px solid var(--sage);
+        background: #fff;
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-size: 0.9rem;
+        color: var(--green);
+      }
+      .chip.active,
+      .chip:hover {
+        background: var(--green);
+        color: #fff;
+        border-color: var(--green);
+      }
+
+      /* Sản phẩm */
+      .product-card {
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+        height: 100%;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(31, 61, 43, 0.15);
+      }
+      .thumb {
+        aspect-ratio: 1 / 1;
+        background: var(--sage);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        position: relative;
+      }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .badge-sale {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--gold);
+        color: var(--green);
+        font-weight: 700;
+      }
+      .price {
+        color: var(--green);
+        font-weight: 800;
+        font-size: 1.1rem;
+      }
+      .price-old {
+        color: #8a948d;
+        text-decoration: line-through;
+        font-size: 0.85rem;
+      }
+      .product-name {
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .btn-add {
+        background: var(--green);
+        color: #fff;
+        border-radius: 10px;
+      }
+      .btn-add:hover {
+        background: #2c5740;
+        color: #fff;
+      }
+
+      footer {
+        background: var(--green);
+        color: #cfe0d2;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      /* Tài khoản */
+      .btn-outline-cream {
+        border: 1px solid #cfe0d2;
+        color: #cfe0d2;
+        background: transparent;
+      }
+      .btn-outline-cream:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      .tab-btn {
+        flex: 1;
+        border: 0;
+        background: var(--sage);
+        color: var(--green);
+        font-weight: 700;
+        padding: 10px;
+        border-radius: 8px;
+      }
+      .tab-btn.active {
+        background: var(--green);
+        color: #fff;
+      }

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý đánh giá sản phẩm</title>
+    <link rel="stylesheet" href="danhgia.css" />
+  </head>
+
+  <body>
+    <a href="trangchu2.html" class="btn-home">Quay lại trang chủ</a>
+    <main class="container">
+      <h1>Đánh giá sản phẩm đã mua</h1>
+
+      <section>
+        <h2>Sản phẩm chờ đánh giá</h2>
+        <div id="purchasedList"></div>
+      </section>
+
+      <section class="review-section">
+        <h2>Đánh giá của tôi</h2>
+        <div id="reviewList"></div>
+      </section>
+    </main>
+
+    <script>
+      let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+      const orders = JSON.parse(localStorage.getItem("orders")) || [];
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+      const escapeHtml = (value) =>
+        String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+
+      const purchasedItems = [];
+      orders.forEach((order) => {
+        (order.items || []).forEach((item) => {
+          const key = `${order.code}-${item.id}`;
+          if (!purchasedItems.some((p) => p.key === key)) {
+            const product = products.find((p) => String(p.id) === String(item.id));
+            purchasedItems.push({
+              key,
+              orderCode: order.code,
+              id: String(item.id),
+              name: item.name,
+              image: product?.image || "",
+              emoji: product?.emoji || "🌿",
+            });
+          }
+        });
+      });
+
+      function isReviewed(item) {
+        return reviews.some(
+          (review) =>
+            String(review.orderCode) === String(item.orderCode) &&
+            String(review.productId) === item.id,
+        );
+      }
+
+      function displayPurchasedItems() {
+        const list = document.getElementById("purchasedList");
+        const waiting = purchasedItems.filter((item) => !isReviewed(item));
+
+        if (waiting.length === 0) {
+          list.innerHTML = '<p class="no-review">Không còn sản phẩm nào chờ đánh giá.</p>';
+          return;
+        }
+
+        list.innerHTML = waiting
+          .map(
+            (item) => `
+              <article class="purchase-item">
+                <div class="product-thumb">
+                  ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">` : escapeHtml(item.emoji)}
+                </div>
+                <div class="purchase-info">
+                  <h3>${escapeHtml(item.name)}</h3>
+                  <small>Đơn hàng: ${escapeHtml(item.orderCode)}</small>
+                  <form class="review-form" onsubmit="addReview(event, '${escapeHtml(item.key)}')">
+                    <label>Số sao đánh giá
+                      <select name="rating" required>
+                        <option value="">-- Chọn số sao --</option>
+                        <option value="1">★</option>
+                        <option value="2">★★</option>
+                        <option value="3">★★★</option>
+                        <option value="4">★★★★</option>
+                        <option value="5">★★★★★</option>
+                      </select>
+                    </label>
+                    <label>Nội dung đánh giá
+                      <textarea name="content" placeholder="Chia sẻ trải nghiệm của bạn" required></textarea>
+                    </label>
+                    <button type="submit" class="btn-add">Gửi đánh giá</button>
+                  </form>
+                </div>
+              </article>
+            `,
+          )
+          .join("");
+      }
+
+      function addReview(event, key) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const item = purchasedItems.find((p) => p.key === key);
+        if (!item) return;
+
+        const rating = Number(new FormData(form).get("rating"));
+        const content = new FormData(form).get("content").trim();
+        if (!rating || !content) {
+          alert("Vui lòng nhập đủ số sao và nội dung đánh giá!");
+          return;
+        }
+
+        reviews.push({
+          orderCode: item.orderCode,
+          productId: item.id,
+          productName: item.name,
+          userName: currentUser?.name || "Khách hàng",
+          rating,
+          content,
+          date: new Date().toLocaleString("vi-VN"),
+        });
+        localStorage.setItem("reviews", JSON.stringify(reviews));
+        displayPurchasedItems();
+        displayReviews();
+      }
+
+      function displayReviews() {
+        const list = document.getElementById("reviewList");
+        const mine = reviews.filter(
+          (review) =>
+            purchasedItems.some(
+              (item) =>
+                String(item.orderCode) === String(review.orderCode) &&
+                item.id === String(review.productId),
+            ) &&
+            (!currentUser || review.userName === currentUser.name),
+        );
+
+        if (mine.length === 0) {
+          list.innerHTML = '<p class="no-review">Chưa có đánh giá nào.</p>';
+          return;
+        }
+
+        list.innerHTML = mine
+          .map((review) => {
+            const index = reviews.indexOf(review);
+            return `
+              <article class="review">
+                <h3>${escapeHtml(review.userName)}</h3>
+                <p class="product"><strong>Sản phẩm:</strong> ${escapeHtml(review.productName)}</p>
+                <div class="stars">${"★".repeat(review.rating)}</div>
+                <p>${escapeHtml(review.content)}</p>
+                <small>${escapeHtml(review.date || "")}</small>
+                <button class="btn-delete" onclick="deleteReview(${index})">Xóa đánh giá</button>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function deleteReview(index) {
+        reviews.splice(index, 1);
+        localStorage.setItem("reviews", JSON.stringify(reviews));
+        displayPurchasedItems();
+        displayReviews();
+      }
+
+      displayPurchasedItems();
+      displayReviews();
+    </script>
+  </body>
+</html>

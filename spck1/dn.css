@@ -1,0 +1,31 @@
+body {
+            background-color: #f2f4f7;
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIC-_eKt-ZAEmlPjaIL42AmPm3Nw1bXzed9NGMG2sx2A&s=10);
+        }
+
+        .login-box {
+            width: 450px;
+            margin: 100px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .btn-login {
+            width: 100%;
+        }
+.btn-1{
+    display: block;
+    background: #6c63ff;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    margin: auto;
+    
+}
